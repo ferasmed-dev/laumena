@@ -103,8 +103,9 @@ section[id]{scroll-margin-top:72px}.grp{scroll-margin-top:150px}
 .tag{background:var(--tab);color:var(--bg);font-size:clamp(20px,2.2vw,26px);letter-spacing:.06em;text-transform:uppercase;padding:4px 26px 3px;line-height:1.3}
 .gh p{margin:0;color:var(--mute);font-size:16px}
 .cnt{font-size:14px;color:var(--mute);white-space:nowrap}
-.mas{column-count:3;column-gap:34px}
-.w{break-inside:avoid;-webkit-column-break-inside:avoid;margin:0 0 40px;cursor:zoom-in;outline-offset:6px}
+.mas{display:flex;flex-direction:column;align-items:center}
+.mas>.w{width:min(100%,760px,calc(78vh * var(--r,1)))}
+.w{break-inside:avoid;-webkit-column-break-inside:avoid;margin:0 0 72px;cursor:zoom-in;outline-offset:6px}
 .ph{overflow:hidden;background:#dfdbd0;position:relative}
 .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease),opacity .9s}
 .js .ph img{opacity:0}.js .ph img.ld{opacity:1}
@@ -203,7 +204,7 @@ dl.facts{margin:0;display:grid;gap:0}
 .lb button svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.3}
 .lb .x{top:10px;right:10px}.lb .pv{left:10px;top:50%;margin-top:-50px}.lb .nx{right:10px;top:50%;margin-top:-50px}
 
-@media (max-width:1000px){.mas{column-count:2;column-gap:24px}.cols{grid-template-columns:1fr 1fr}.cols>:last-child{grid-column:1/-1}}
+@media (max-width:1000px){.cols{grid-template-columns:1fr 1fr}.cols>:last-child{grid-column:1/-1}}
 @media (max-width:860px){
   .nav{display:none}.mb{display:block}
   .hero{grid-template-columns:1fr;min-height:0}
@@ -220,7 +221,7 @@ dl.facts{margin:0;display:grid;gap:0}
 @media (max-width:600px){
   body{font-size:16px}
   .pr{font-size:12.5px!important;align-items:flex-start}.pr::before{margin-top:4px}
-  .mas{column-gap:14px}.w{margin-bottom:26px}
+  .w{margin-bottom:48px}
   .w figcaption{padding-top:9px}.w figcaption b{font-size:15px}.w figcaption span{font-size:13px}
   .cols{grid-template-columns:1fr;gap:8px}
   .row3,.row4{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -400,6 +401,7 @@ document.addEventListener('click',e=>{if(!w.contains(e.target))set(false)});})()
   if (io) H.classList.add('js');
 
   // image fade-in once loaded
+  d.querySelectorAll('.mas>.w img').forEach(i=>{const w=+i.getAttribute('width'),h=+i.getAttribute('height');if(w&&h)i.closest('.w').style.setProperty('--r',(w/h).toFixed(3))});
   d.querySelectorAll('.ph img, .hero-p img').forEach(i => {
     const done = () => i.classList.add('ld');
     if (i.complete && i.naturalWidth) done(); else { i.addEventListener('load', done); i.addEventListener('error', done); }
