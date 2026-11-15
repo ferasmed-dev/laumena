@@ -238,6 +238,28 @@ dl.facts{margin:0;display:grid;gap:0}
   .sig img{-webkit-clip-path:none;clip-path:none}.rule{transform:none}.fade,.hero-p img,.js .ph img{opacity:1}
   .js .rv{opacity:1;transform:none}
 }
+
+/* whatsapp + location widget */
+.wa-w{position:fixed;right:max(2vw,14px);bottom:max(2vw,14px);z-index:50;display:flex;flex-direction:column;align-items:flex-end;gap:12px;font-family:inherit}
+.wa-row{display:flex;align-items:center;gap:10px}
+.wa-chip{display:flex;align-items:center;gap:6px;background:var(--paper);border:1px solid var(--line);border-radius:40px;padding:7px 14px;font-size:14px;letter-spacing:.02em;color:var(--ink);cursor:pointer;box-shadow:0 4px 18px rgba(27,25,23,.08);transition:transform .3s var(--ease)}
+.wa-chip svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6}
+.wa-btn{width:58px;height:58px;border-radius:50%;border:0;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 22px rgba(27,25,23,.22);transition:transform .3s var(--ease)}
+.wa-btn:hover,.wa-chip:hover{transform:translateY(-2px)}
+.wa-btn svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linejoin:round}
+.wa-card{width:min(320px,calc(100vw - 28px));background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 18px 50px rgba(27,25,23,.18);opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .35s var(--ease),transform .35s var(--ease),visibility .35s}
+.wa-w.open .wa-card{opacity:1;visibility:visible;transform:none}
+.wa-top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.wa-top img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+.wa-top b{display:block;font-weight:500;font-size:16px;line-height:1.2}
+.wa-top small{display:flex;align-items:center;gap:6px;color:var(--mute);font-size:13px}
+.wa-top small i{width:8px;height:8px;border-radius:50%;background:#25D366;display:inline-block}
+.wa-x{margin-left:auto;align-self:flex-start;background:none;border:0;font-size:22px;line-height:1;color:var(--mute);cursor:pointer;padding:0 2px}
+.wa-msg{background:#E7F6EC;color:#1B3A28;border-radius:4px 14px 14px 14px;padding:10px 12px;font-size:14px;line-height:1.5;margin-bottom:14px}
+.wa-go{display:block;text-align:center;background:var(--ink);color:var(--bg);text-decoration:none;border-radius:40px;padding:11px;font-size:15px;letter-spacing:.02em}
+.wa-go:hover{background:#000}
+@media (max-width:560px){.wa-btn{width:52px;height:52px}.wa-chip{font-size:13px;padding:6px 12px}}
+@media (prefers-reduced-motion:reduce){.wa-card,.wa-btn,.wa-chip{transition:none}}
 </style>
 </head>
 <body>
@@ -351,7 +373,27 @@ dl.facts{margin:0;display:grid;gap:0}
   <button class="nx" id="lbn" aria-label="Siguiente"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button>
 </div>
 
+
+<div class="wa-w" id="waw">
+  <div class="wa-card" id="wacard" role="dialog" aria-label="Escribir a Laura por WhatsApp">
+    <div class="wa-top"><img src="img/profile.jpg" alt="" width="46" height="46"><div><b>Laura Mena</b><small><i></i>Valencia, España</small></div><button class="wa-x" id="wax" type="button" aria-label="Cerrar">×</button></div>
+    <div class="wa-msg">¡Hola! Ahora estoy en Valencia. Escríbeme para adquirir obra, encargos o talleres de grabado.</div>
+    <a class="wa-go" id="wago" href="https://wa.me/529991219034?text=Hola%20Laura%2C%20vi%20tu%20web%20y%20me%20interesa%20" target="_blank" rel="noopener">Abrir WhatsApp</a>
+  </div>
+  <div class="wa-row">
+    <button class="wa-chip" id="wachip" type="button" aria-controls="wacard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>En Valencia</button>
+    <button class="wa-btn" id="wabtn" type="button" aria-controls="wacard" aria-expanded="false" aria-label="Contactar por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4z"/><path d="M9 8.5c0 3 2.6 6.5 6.5 6.5l1-1.6-2-1-1 .8c-1-.4-2.2-1.6-2.6-2.6l.8-1-1-2z"/></svg></button>
+  </div>
+</div>
 <script>
+(()=>{const w=document.getElementById('waw'),b=document.getElementById('wabtn');
+const set=o=>{w.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};
+b.onclick=()=>set(!w.classList.contains('open'));
+document.getElementById('wachip').onclick=()=>set(true);
+document.getElementById('wax').onclick=()=>set(false);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
+document.addEventListener('click',e=>{if(!w.contains(e.target))set(false)});})();
+
 {
   const d = document, H = d.documentElement;
   const io = 'IntersectionObserver' in window;
